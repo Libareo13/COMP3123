@@ -1,0 +1,25 @@
+//TODO - Create Employee Module here and export to use in index.js
+let employees = [
+    {id: 1, firstName: "Pritesh", lastName: "Patel", email: "pritesh@gmail.com", Salary:5000},
+    {id: 2, firstName: "Krish", lastName: "Lee", email: "krish@gmail.com", Salary:4000},
+    {id: 3, firstName: "Racks", lastName: "Jacson", email: "racks@gmail.com", Salary:5500},
+    {id: 4, firstName: "Denial", lastName: "Roast", email: "denial@gmail.com", Salary:9000}
+]
+
+// Function to get all employee names in ascending order
+function getEmployeeNames() {
+    let sortedNames = employees.map(e => `${e.firstName} ${e.lastName}`).sort();
+    return sortedNames;
+}
+
+// Function to calculate the total salary
+function getTotalSalary() {
+    let totalSalary = employees.reduce((total, e) => total + e.Salary, 0);
+    return { total_salary: totalSalary };
+}
+
+module.exports = {
+    employees,
+    getEmployeeNames,
+    getTotalSalary
+};
